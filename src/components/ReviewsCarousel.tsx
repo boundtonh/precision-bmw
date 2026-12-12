@@ -5,26 +5,23 @@ import { StarIcon } from "./Icons";
 import SectionHeader from "./SectionHeader";
 import { googleRating, googleReviewCount } from "@/data/business";
 
+// Real Google reviews, supplied by the client (Dec 2026). Only use genuine reviews here.
 const reviews = [
   {
-    name: "John M.",
-    text: "Derek is hands down the best BMW technician I've ever worked with. Dealer quality at a fraction of the price.",
+    name: "Laurie W.",
+    text: "Trust worthy and reliant! Always willing to go the extra mile.",
   },
   {
-    name: "Sarah K.",
-    text: "Finally found a shop I can trust with my X5. Precision BMW is the real deal.",
+    name: "Theme G.",
+    text: "Always a pleasure talking to Derek and Mila. Your vehicle is in safe hands fixed the right way.",
   },
   {
-    name: "Mike T.",
-    text: "Incredible attention to detail. My 3 Series runs like new. Won't take my BMW anywhere else.",
+    name: "Lincoln K.",
+    text: "Great responsiveness and communication, very helpful every step of the way from getting my car over to them through the repair and a heads up about potential future issues.",
   },
   {
-    name: "Lisa R.",
-    text: "Derek diagnosed an issue three dealers missed. Unreal level of expertise.",
-  },
-  {
-    name: "Tom B.",
-    text: "Professional, honest, and incredibly knowledgeable. Best BMW shop in New Hampshire.",
+    name: "Susan D.",
+    text: "Finally I have found my BMW home!!! To say that I am a BMW devotee is an understatement. I owned my 1st BMW at the age of 15. The very epitome of the ultimate driving machine(s). An absolute blessing to find the 'Guru'. Ultimate excellence.",
   },
 ];
 
@@ -41,7 +38,7 @@ export default function ReviewsCarousel() {
         <SectionHeader
           label="Customer Reviews"
           headline="What BMW Owners Are Saying"
-          subheadline={`${googleRating} stars across ${googleReviewCount}+ Google reviews from BMW owners across Southern NH.`}
+          subheadline={`${googleRating} stars across ${googleReviewCount} Google reviews from BMW owners across Southern NH.`}
           centered
         />
 

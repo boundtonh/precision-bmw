@@ -409,8 +409,17 @@ html.js .hero-ctas-animate.active {
 }
 
 /* Splide overrides */
+/* Arrows sit outside the slides so they never cover review text */
+.splide:has(.splide__arrows) { padding: 0 64px 40px; }
+.splide__pagination { bottom: 0 !important; }
+.splide__arrow--prev { left: 0 !important; }
+.splide__arrow--next { right: 0 !important; }
+@media (max-width: 767px) {
+  .splide:has(.splide__arrows) { padding: 0 0 40px; }
+  .splide__arrows { display: none; }
+}
 .splide__arrow {
-  background: transparent;
+  background: var(--color-bg) !important;
   border: 1px solid var(--color-accent) !important;
   border-radius: 4px !important;
   width: 44px !important;

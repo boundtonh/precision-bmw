@@ -16,7 +16,7 @@ Saturday: Closed
 Sunday: Closed
 
 ## Reviews
-50 Google Reviews
+52 Google Reviews
 4.8 average rating
 Review link: https://reviewthis.biz/precisionbmw
 
