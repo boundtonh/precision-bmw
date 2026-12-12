@@ -6,6 +6,7 @@ import { visibleServices as services } from "@/data/services";
 import { getServiceIcon, PhoneIcon, MessageIcon, WrenchIcon } from "./Icons";
 import SectionHeader from "./SectionHeader";
 import DatePicker, { formatDate, isBookable } from "./DatePicker";
+import { sendGTMEvent } from "@next/third-parties/google";
 
 interface FormValues {
   bmwModel: string;
@@ -88,10 +89,6 @@ export default function SchedulingForm() {
       setServiceError("Please select at least one service.");
       valid = false;
     }
-    if (selectedComms.length === 0) {
-      setCommError("Please select at least one option.");
-      valid = false;
-    }
     if (!valid) return;
 
     const serviceNames = selectedServices.map((slug) =>
@@ -110,15 +107,15 @@ export default function SchedulingForm() {
           access_key: WEB3FORMS_ACCESS_KEY,
           subject: `New appointment request — ${data.bmwModel} — ${data.fullName}`,
           from_name: "Precision BMW Repair Website",
-          replyto: data.email,
+          ...(data.email ? { replyto: data.email } : {}),
           botcheck: botcheckRef.current?.checked ?? false,
           "Name": data.fullName,
           "Phone": data.phone,
-          "Email": data.email,
+          "Email": data.email || "—",
           "BMW Model": data.bmwModel,
           "Services Requested": serviceNames.join(", "),
-          "Preferred Date": formatDate(data.bestDate),
-          "Preferred Contact": selectedComms.join(", "),
+          "Preferred Date": data.bestDate ? formatDate(data.bestDate) : "No preference",
+          "Preferred Contact": selectedComms.join(", ") || "—",
           "City / Town": data.cityTown || "—",
           "Additional Info": data.additionalInfo || "—",
         }),
@@ -126,6 +123,8 @@ export default function SchedulingForm() {
       const result = await res.json();
       if (!res.ok || !result.success) throw new Error(result.message);
       setSubmitted(true);
+      // Conversion event for GTM → GA4 (needs a "generate_lead" custom-event trigger in GTM)
+      sendGTMEvent({ event: "generate_lead", form: "appointment_request" });
     } catch {
       setSubmitError(
         "Sorry, we couldn't send your request. Please try again, or call or text us at 603-679-3883."
@@ -179,7 +178,7 @@ export default function SchedulingForm() {
         <SectionHeader
           label="Book Service"
           headline="Schedule Your BMW Appointment"
-          subheadline="We'll confirm your requested date and time within 1 business day."
+          subheadline="We'll be in touch within 1 business day to confirm your appointment."
         />
 
         {/* Quick Contact Strip */}
@@ -336,16 +335,18 @@ export default function SchedulingForm() {
             {/* Best Date */}
             <div className="form-group full">
               <span id="bestDate-label" className="form-label">
-                Preferred Date<span className="required-star">*</span>
+                Preferred Date
+                <span style={{ fontSize: "11px", color: "#555", marginLeft: "6px", textTransform: "none", letterSpacing: 0 }}>
+                  (optional)
+                </span>
               </span>
               <Controller
                 name="bestDate"
                 control={control}
                 defaultValue=""
                 rules={{
-                  required: "Please select a preferred date.",
                   validate: (v) =>
-                    isBookable(v, new Date()) || "Please choose an upcoming weekday.",
+                    !v || isBookable(v, new Date()) || "Please choose an upcoming weekday.",
                 }}
                 render={({ field }) => (
                   <DatePicker
@@ -417,18 +418,19 @@ export default function SchedulingForm() {
             {/* Email */}
             <div className="form-group full">
               <label htmlFor="email" className="form-label">
-                Email<span className="required-star">*</span>
+                Email
+                <span style={{ fontSize: "11px", color: "#555", marginLeft: "6px", textTransform: "none", letterSpacing: 0 }}>
+                  (optional)
+                </span>
               </label>
               <input
                 id="email"
                 type="email"
                 autoComplete="email"
-                aria-required="true"
                 placeholder="you@example.com"
                 aria-describedby={errors.email ? "email-error" : undefined}
                 className={`form-input${errors.email ? " error" : ""}`}
                 {...register("email", {
-                  required: "Email is required.",
                   pattern: {
                     value: /^[^\s@]+@[^\s@]+\.[^\s@]+$/,
                     message: "Please enter a valid email address.",
@@ -445,7 +447,10 @@ export default function SchedulingForm() {
             {/* Preferred Communication */}
             <div className="form-group full">
               <span className="form-label" id="comm-label">
-                Preferred Communication<span className="required-star">*</span>
+                Preferred Communication
+                <span style={{ fontSize: "11px", color: "#555", marginLeft: "6px", textTransform: "none", letterSpacing: 0 }}>
+                  (optional)
+                </span>
               </span>
               <p
                 style={{

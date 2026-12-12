@@ -3,7 +3,7 @@
 ## Usage
 The scheduling form appears at the bottom of every page.
 It is a REQUEST form — not a live booking system.
-Include this note visibly: "We'll confirm your requested date and time within 1 business day."
+Include this note visibly: "We'll be in touch within 1 business day to confirm your appointment."
 
 ## Quick Contact Strip
 Displayed prominently on the form:
@@ -15,11 +15,11 @@ Both buttons styled as secondary buttons.
 ## Fields (in order)
 1. BMW Model — autocomplete input, data from /src/data/bmwModels.ts, "Other" fallback if not found
 2. Service Required — multi-select with line icons, data from /src/data/services.ts, border highlight on select
-3. Best Date — date picker, no past dates
+3. Best Date — day-chip picker, upcoming weekdays only, optional
 4. Full Name — text input, required
 5. Phone — tel input, required
-6. Email — email input, required
-7. Preferred Communication — multi-select buttons: Call, Text, Email (can select multiple)
+6. Email — email input, optional
+7. Preferred Communication — multi-select buttons: Call, Text, Email (can select multiple), optional
 8. City/Town — text input, optional
 9. Additional Info — textarea, optional
 
@@ -35,10 +35,11 @@ After Preferred Communication field add note:
 - Add comment: // TODO: wire up email backend (Resend or similar)
 
 ## Validation
+(Email, date and communication preference were made optional Dec 2026 to reduce mobile friction — phone is enough to call back.)
 - Full Name: required
 - Phone: required, valid phone format
-- Email: required, valid email format
+- Email: optional, valid email format if provided
 - BMW Model: required
 - Service Required: required, at least one
-- Best Date: required, no past dates
-- Preferred Communication: required, at least one
+- Best Date: optional, upcoming weekdays only if provided
+- Preferred Communication: optional

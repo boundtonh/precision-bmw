@@ -13,7 +13,7 @@ export const revalidate = false;
 export const metadata: Metadata = {
   title: "BMW Repair FAQ | Precision BMW Repair — Brentwood NH",
   description:
-    "Answers to common questions about BMW repair and service at Precision BMW Repair. OEM parts, dealer-trained technician, warranty on all work.",
+    "Answers to common questions about BMW repair and service at Precision BMW Repair. OEM parts, factory-trained technician, honest advice.",
   alternates: { canonical: "https://www.bmwrepairnh.com/faq" },
   openGraph: {
     title: "BMW Repair FAQ | Precision BMW Repair — Brentwood NH",

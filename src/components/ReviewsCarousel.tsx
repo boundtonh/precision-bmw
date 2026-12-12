@@ -3,6 +3,7 @@ import { Splide, SplideSlide } from "@splidejs/react-splide";
 import "@splidejs/react-splide/css";
 import { StarIcon } from "./Icons";
 import SectionHeader from "./SectionHeader";
+import { googleRating, googleReviewCount } from "@/data/business";
 
 const reviews = [
   {
@@ -40,7 +41,7 @@ export default function ReviewsCarousel() {
         <SectionHeader
           label="Customer Reviews"
           headline="What BMW Owners Are Saying"
-          subheadline="4.8 stars across 50+ Google reviews from BMW owners across Southern NH."
+          subheadline={`${googleRating} stars across ${googleReviewCount}+ Google reviews from BMW owners across Southern NH.`}
           centered
         />
 

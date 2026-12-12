@@ -20,7 +20,7 @@ export const metadata: Metadata = {
   title:
     "About Precision BMW Repair | BMW Master Technician — Southern NH",
   description:
-    "Meet Derek, BMW-trained technician since 1992 with 14 years of BMW dealership experience. Precision BMW Repair in Brentwood, NH — OEM parts, dealer-level tools, warranty on all work.",
+    "Meet Derek, BMW-trained technician since 1992 with 14 years of BMW dealership experience. Precision BMW Repair in Brentwood, NH — OEM parts and dealer-level tools.",
   alternates: { canonical: "https://www.bmwrepairnh.com/about" },
   openGraph: {
     title: "About Precision BMW Repair | BMW Master Technician — Southern NH",

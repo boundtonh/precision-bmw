@@ -1109,3 +1109,39 @@ html.intro-play .intro-overlay.intro-exit {
 @keyframes intro-failsafe {
   to { opacity: 0; visibility: hidden; pointer-events: none; }
 }
+
+/* ── Homepage credentials strip ───────────────────────────── */
+.stats-strip {
+  background: var(--color-surface);
+  border-top: 1px solid var(--color-border);
+  padding: clamp(40px, 5vw, 64px) 0;
+}
+.stats-grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 32px;
+  text-align: center;
+}
+.stat-value {
+  font-size: clamp(32px, 4vw, 48px);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: 0.04em;
+  color: var(--color-text);
+  margin: 0 0 8px;
+}
+.stat-label {
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+  line-height: 1.5;
+  margin: 0;
+}
+@media (max-width: 768px) {
+  .stats-grid { grid-template-columns: repeat(2, 1fr); row-gap: 40px; }
+}

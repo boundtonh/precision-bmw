@@ -7,7 +7,7 @@ export const revalidate = false;
 export const metadata: Metadata = {
   title: "Schedule a BMW Repair Appointment | Precision BMW Repair",
   description:
-    "Request a BMW service appointment at Precision BMW Repair in Brentwood, NH. Dealer-trained technician, OEM parts, warranty on all work. Serving Southern NH.",
+    "Request a BMW service appointment at Precision BMW Repair in Brentwood, NH. Factory-trained BMW technician, genuine OEM parts. Serving Southern NH.",
   alternates: { canonical: "https://www.bmwrepairnh.com/schedule" },
   openGraph: {
     title: "Schedule a BMW Repair Appointment | Precision BMW Repair",

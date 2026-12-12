@@ -28,7 +28,7 @@ const trustPoints = [
   "BMW-specific factory diagnostic software — not generic OBD-II tools",
   "OEM BMW parts only — no aftermarket substitutes",
   "Accurate diagnosis before any parts are ordered",
-  "Warranty on all parts and labor",
+  "Clear explanations of what needs attention now and what can wait",
 ];
 
 export default function BmwRepairPage() {

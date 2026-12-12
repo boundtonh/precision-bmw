@@ -1,10 +1,15 @@
 import type { Metadata } from "next";
 import { Prompt } from "next/font/google";
+import { GoogleTagManager } from "@next/third-parties/google";
 import "./globals.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import ScrollProgressBar from "@/components/ScrollProgressBar";
 import HydrationFlag from "@/components/HydrationFlag";
+
+// Google Tag Manager container (GA4 is configured inside GTM) and Search Console verification.
+const GTM_ID = "GTM-KV4MRBG6";
+const GSC_VERIFICATION = "-qdh2JODwkhWSWtw337vP9ctaPN3R2vZlSFhKwmXHmY";
 
 const prompt = Prompt({
   weight: ["400", "500", "700"],
@@ -16,6 +21,7 @@ const prompt = Prompt({
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.bmwrepairnh.com"),
   robots: { index: true, follow: true },
+  verification: { google: GSC_VERIFICATION },
   openGraph: {
     siteName: "Precision BMW Repair",
     type: "website",
@@ -51,6 +57,7 @@ export default function RootLayout({
         <main id="main-content">{children}</main>
         <Footer />
       </body>
+      <GoogleTagManager gtmId={GTM_ID} />
     </html>
   );
 }

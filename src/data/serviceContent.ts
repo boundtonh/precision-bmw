@@ -50,7 +50,7 @@ export const allServiceContent: ServicePageContent[] = [
       "Fluid level top-off (washer fluid, coolant visual check)",
     ],
     whyParagraph:
-      "Derek has been servicing BMWs exclusively since 1992, trained directly by BMW of North America. Every oil change at Precision BMW uses the BMW-specification oil grade for your exact model and engine. We never use aftermarket filters or incorrect viscosity grades — mistakes that can void BMW warranty coverage and accelerate engine wear. Backed by our warranty on all parts and labor.",
+      "Derek has been servicing BMWs exclusively since 1992, trained directly by BMW of North America. Every oil change at Precision BMW uses the BMW-specification oil grade for your exact model and engine. We never use aftermarket filters or incorrect viscosity grades — mistakes that can void BMW warranty coverage and accelerate engine wear.",
   },
   {
     slug: "tire-balancing",
@@ -71,7 +71,7 @@ export const allServiceContent: ServicePageContent[] = [
       "TPMS sensor function verification",
     ],
     whyParagraph:
-      "Run-flat tires on most modern BMWs are stiffer and more sensitive to imbalance than conventional tires. Derek understands the nuances of BMW's run-flat-specific balancing requirements and the interaction with BMW's DSC and steering systems. Genuine OEM wheel weights only — no adhesive substitutes on alloys not designed for them. Warranty on all work.",
+      "Run-flat tires on most modern BMWs are stiffer and more sensitive to imbalance than conventional tires. Derek understands the nuances of BMW's run-flat-specific balancing requirements and the interaction with BMW's DSC and steering systems. Genuine OEM wheel weights only — no adhesive substitutes on alloys not designed for them.",
   },
   {
     slug: "tune-up",

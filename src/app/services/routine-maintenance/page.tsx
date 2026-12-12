@@ -31,8 +31,8 @@ const routineServices = services.filter(
 const trustPoints = [
   "BMW-specified oils and fluids — never generic substitutes",
   "BMW Condition-Based Service (CBS) reset on every applicable service",
-  "All work backed by warranty on parts and labor",
-  "NH and ME state inspection stickers available",
+  "Maintenance tailored to your BMW's model, mileage, and how you drive",
+  "Complete safety inspections to catch problems early",
 ];
 
 export default function RoutineMaintenancePage() {

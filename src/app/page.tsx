@@ -12,13 +12,14 @@ import PlaceholderImage from "@/components/PlaceholderImage";
 import JsonLd from "@/components/JsonLd";
 import HeroReady from "@/components/HeroReady";
 import IntroLoader from "@/components/IntroLoader";
+import { reviewSummary, openingHoursSchema } from "@/data/business";
 
 export const revalidate = false;
 
 export const metadata: Metadata = {
   title: "BMW Repair & Service in Southern NH | Precision BMW Repair",
   description:
-    "Precision BMW Repair — dealer-trained BMW technician serving Brentwood, Exeter, Portsmouth, and Southern NH since 1992. OEM parts, warranty on all work.",
+    "Precision BMW Repair — dealer-trained BMW technician serving Brentwood, Exeter, Portsmouth, and Southern NH since 1992. Genuine OEM parts, honest recommendations.",
   alternates: {
     canonical: "https://www.bmwrepairnh.com/",
   },
@@ -45,29 +46,33 @@ const localBusinessSchema = {
     postalCode: "03833",
     addressCountry: "US",
   },
-  openingHours: ["Mo-Th 10:00-18:00", "Fr 10:00-17:00"],
-  aggregateRating: {
-    "@type": "AggregateRating",
-    ratingValue: "4.8",
-    reviewCount: "50",
-  },
+  openingHours: openingHoursSchema,
   priceRange: "$$",
   description:
-    "BMW-exclusive repair and maintenance facility in Brentwood, NH. Dealer-trained technician since 1992, OEM parts only, warranty on all work.",
+    "BMW-exclusive repair and maintenance facility in Brentwood, NH. Factory-trained BMW technician since 1992, OEM parts only. An independent alternative to the dealership.",
 };
 
 const trustItems = [
-  "4.8 Stars · 50+ Google Reviews",
+  reviewSummary,
   "BMW-Exclusive Since 1992",
   "OEM Parts Only",
-  "Warranty on All Work",
+  "Factory-Trained Technician",
 ];
 
 const aboutBullets = [
   "BMW-exclusive shop — we only work on BMWs, nothing else",
   "Trained directly by BMW of North America since 1992",
   "Genuine OEM parts only — no aftermarket, ever",
-  "Warranty on all parts and labor",
+  "Honest recommendations — no unnecessary upselling",
+];
+
+const yearsExperience = new Date().getFullYear() - 1992;
+
+const stats = [
+  { value: `${yearsExperience}+`, label: "Years of BMW experience" },
+  { value: "1992", label: "Factory-trained by BMW of North America" },
+  { value: "14", label: "Years in BMW dealerships" },
+  { value: "100%", label: "BMW-focused — nothing else" },
 ];
 
 const categories = [
@@ -208,6 +213,23 @@ export default function HomePage() {
         </div>
       </section>
 
+      {/* ── CREDENTIALS STRIP ─────────────────────────────────── */}
+      <section
+        aria-label="Experience at a glance"
+        className="stats-strip"
+      >
+        <div className="container">
+          <ul className="stats-grid">
+            {stats.map((stat, i) => (
+              <ScrollReveal key={stat.label} as="li" delay={Math.min(0.1 + i * 0.1, 0.5)}>
+                <p className="stat-value">{stat.value}</p>
+                <p className="stat-label">{stat.label}</p>
+              </ScrollReveal>
+            ))}
+          </ul>
+        </div>
+      </section>
+
       {/* ── ABOUT SECTION ─────────────────────────────────────── */}
       <section
         className="section"
@@ -253,11 +275,20 @@ export default function HomePage() {
                 <h2 className="section-headline">
                   Southern NH&rsquo;s BMW Specialist
                 </h2>
-                <p className="section-sub" style={{ marginBottom: "32px" }}>
+                <p className="section-sub" style={{ marginBottom: "16px" }}>
                   Derek has been working exclusively on BMWs since 1992, trained
-                  directly by BMW of North America. 14 years of BMW dealership
-                  experience. Dealer-level tools, factory software, genuine OEM
-                  parts — without the dealer overhead.
+                  directly by BMW of North America, with 14 years in BMW
+                  dealerships before opening his own shop. He&rsquo;s also an
+                  FAA-certified airframe and powerplant mechanic — and brings
+                  that same precision to every BMW he services.
+                </p>
+                <p className="section-sub" style={{ marginBottom: "32px" }}>
+                  <strong style={{ color: "var(--color-text)", fontWeight: 500 }}>
+                    We diagnose. We don&rsquo;t guess.
+                  </strong>{" "}
+                  We find the underlying problem, explain your options, and tell
+                  you what needs attention now, what can be planned for, and what
+                  can wait.
                 </p>
               </ScrollReveal>
 

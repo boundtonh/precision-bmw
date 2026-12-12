@@ -3,6 +3,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { services } from "@/data/services";
 import { PhoneIcon, MapPinIcon, ClockIcon } from "./Icons";
+import { hours } from "@/data/business";
 
 export default function Footer() {
   const routineServices = services.filter(
@@ -122,11 +123,11 @@ export default function Footer() {
                   }}
                 />
                 <div style={{ lineHeight: 1.7 }}>
-                  Mon–Thu: 10 AM – 6 PM
-                  <br />
-                  Fri: 10 AM – 5 PM
-                  <br />
-                  Sat–Sun: Closed
+                  {hours.map((h) => (
+                    <div key={h.days}>
+                      {h.days}: {h.time}
+                    </div>
+                  ))}
                 </div>
               </div>
             </div>
@@ -273,6 +274,11 @@ export default function Footer() {
           <p style={{ fontSize: "12px", color: "#555" }}>
             Serving BMW owners in Brentwood, Exeter, Hampton, Portsmouth,
             Manchester &amp; Southern NH
+          </p>
+          <p style={{ fontSize: "12px", color: "#555", flexBasis: "100%" }}>
+            Precision BMW Repair is an independent repair facility and is not
+            affiliated with BMW AG or BMW of North America. BMW and BMW model
+            names are trademarks of BMW AG.
           </p>
         </div>
       </div>
