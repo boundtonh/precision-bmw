@@ -1,45 +1,28 @@
 # Scheduling Form Rules
 
 ## Usage
-The scheduling form appears at the bottom of every page.
+The request form appears at the bottom of every page.
 It is a REQUEST form — not a live booking system.
-Include this note visibly: "We'll be in touch within 1 business day to confirm your appointment."
+Simplified to the client's preferred version in Dec 2026 (from his website audit).
 
-## Quick Contact Strip
-Displayed prominently on the form:
-"For the quickest response:"
-- Text Us button → opens SMS with pre-written message "I'd like to schedule an appointment." to 6036793883
-- Call Us button → click-to-call tel:6036793883
-Both buttons styled as secondary buttons.
+## Header
+- Label: "Book Service"
+- Headline: "Request BMW Service"
+- Subheadline: "Tell us about your BMW and we'll contact you within 1 business day to arrange an appointment."
 
-## Fields (in order)
-1. BMW Model — autocomplete input, data from /src/data/bmwModels.ts, "Other" fallback if not found
-2. Service Required — multi-select with line icons, data from /src/data/services.ts, border highlight on select
-3. Best Date — day-chip picker, upcoming weekdays only, optional
-4. Full Name — text input, required
-5. Phone — tel input, required
-6. Email — email input, optional
-7. Preferred Communication — multi-select buttons: Call, Text, Email (can select multiple), optional
-8. City/Town — text input, optional
-9. Additional Info — textarea, optional
+## Fields (in order) — all required
+1. Full Name — text input
+2. Phone Number — tel input, valid phone format
+3. BMW Year and Model — free text, placeholder "Example: 2018 BMW 540i"
+4. How Can We Help? — textarea
 
-## Confirmation Preference
-After Preferred Communication field add note:
-"How would you like us to confirm? Select all that apply."
+## Below the submit button
+"Prefer to text or call?" with an SMS link (pre-written "I'd like to schedule an appointment.") and a tel link to 6036793883.
 
 ## Submission
-- Use React Hook Form for validation
-- On submit: show success message
-  "Thanks! We've received your request and will be in touch within 1 business day to confirm your appointment."
-- No actual backend — mock handler
-- Add comment: // TODO: wire up email backend (Resend or similar)
-
-## Validation
-(Email, date and communication preference were made optional Dec 2026 to reduce mobile friction — phone is enough to call back.)
-- Full Name: required
-- Phone: required, valid phone format
-- Email: optional, valid email format if provided
-- BMW Model: required
-- Service Required: required, at least one
-- Best Date: optional, upcoming weekdays only if provided
-- Preferred Communication: optional
+- React Hook Form for validation
+- Submit button: "Request Service"
+- Sends to Web3Forms (fields: Name, Phone, BMW Model, How Can We Help). Web3Forms emails the client and fires the Zapier webhook that texts him.
+- Fires GTM event "generate_lead" on success
+- Success message: "Thanks! We've received your request and will be in touch within 1 business day to discuss your BMW and arrange an appointment."
+- Success message announced via aria-live="polite"
