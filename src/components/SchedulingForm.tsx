@@ -104,9 +104,10 @@ export default function SchedulingForm() {
           label="Book Service"
           headline="Request BMW Service"
           subheadline="Tell us about your BMW and we'll contact you within 1 business day to arrange an appointment."
+          centered
         />
 
-        <form onSubmit={handleSubmit(onSubmit)} noValidate style={{ maxWidth: "760px" }}>
+        <form onSubmit={handleSubmit(onSubmit)} noValidate style={{ maxWidth: "760px", margin: "0 auto" }}>
           {/* Honeypot for Web3Forms spam filtering, hidden from people and screen readers */}
           <input
             type="checkbox"
@@ -211,7 +212,7 @@ export default function SchedulingForm() {
             </div>
           </div>
 
-          <div style={{ marginTop: "32px" }}>
+          <div style={{ marginTop: "32px", textAlign: "center" }}>
             <button
               type="submit"
               className="btn-primary form-submit"
